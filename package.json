@@ -18,7 +18,7 @@
     "dev": "parcel index.html --port 1235",
     "faces:encrypt": "node scripts/encrypt-faces.mjs",
     "faces:decrypt": "node scripts/decrypt-faces.mjs",
-    "build": "node scripts/decrypt-faces.mjs && node scripts/clean-dist.js && parcel build index.html --public-url ./ --no-cache && node scripts/copy-legal.mjs",
+    "build": "node scripts/decrypt-faces.mjs && node scripts/clean-dist.js && parcel build index.html --public-url ./ --no-cache && node scripts/fix-manifest-paths.mjs && node scripts/copy-legal.mjs",
     "preview": "parcel serve dist/index.html --port 4173"
   },
   "dependencies": {
