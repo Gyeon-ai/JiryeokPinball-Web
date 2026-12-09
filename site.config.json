@@ -1,0 +1,12 @@
+{
+  "site": "지력사무소",
+  "images": {
+    "keyEnv": "FACE_KEY",
+    "magic": "JRFC1",
+    "dirs": [
+      "assets/faces"
+    ],
+    "label": "그림"
+  },
+  "manifestIcons": true
+}

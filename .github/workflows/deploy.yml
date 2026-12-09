@@ -33,13 +33,14 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      # 사원 얼굴 그림은 저장소에 암호화(.png.enc)로만 있다. 비밀 값으로 풀고, 없거나 틀리면 여기서 멈춘다.
+      # 잠근 그림은 저장소에 암호화(.png.enc)로만 있다. 비밀 값으로 풀고, 없거나 틀리면 여기서 멈춘다.
       # 비밀 값은 GitHub가 로그에서 가린다. 스크립트도 값을 출력하지 않는다.
-      - name: Decrypt face pictures
+      - name: Decrypt locked images
         env:
           FACE_KEY: ${{ secrets.FACE_KEY }}
-        run: node scripts/decrypt-faces.mjs
+        run: node scripts/decrypt-images.mjs
 
+      # 공통 파일 검사(tests/common-files.test.mjs)도 여기서 함께 돈다. 기초틀과 다르면 배포가 멈춘다.
       - name: Run tests and type check
         run: |
           node --import ./scripts/register-typescript.mjs --test tests/*.test.mjs

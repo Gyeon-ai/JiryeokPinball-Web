@@ -16,10 +16,11 @@
   "scripts": {
     "lint": "biome check --fix src/",
     "dev": "parcel index.html --port 1235",
-    "faces:encrypt": "node scripts/encrypt-faces.mjs",
-    "faces:decrypt": "node scripts/decrypt-faces.mjs",
-    "build": "node scripts/decrypt-faces.mjs && node scripts/clean-dist.js && parcel build index.html --public-url ./ --no-cache && node scripts/fix-manifest-paths.mjs && node scripts/copy-legal.mjs",
-    "preview": "parcel serve dist/index.html --port 4173"
+    "images:encrypt": "node scripts/encrypt-images.mjs",
+    "images:decrypt": "node scripts/decrypt-images.mjs",
+    "build": "node scripts/site-build.mjs",
+    "preview": "parcel serve dist/index.html --port 4173",
+    "check:common": "node scripts/check-common.mjs"
   },
   "dependencies": {
     "box2d-wasm": "^7.0.0"
